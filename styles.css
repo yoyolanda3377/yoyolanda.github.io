@@ -1,0 +1,462 @@
+:root {
+    --primary-yellow: #FFD700;
+    --text-dark: #1A202C;
+    --text-light: #4A5568;
+    --bg-white: #FFFFFF;
+    --border-radius: 100px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    color: var(--text-dark);
+    line-height: 1.6;
+    background-color: var(--bg-white);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+[data-i18n] {
+    transition: opacity 0.2s ease;
+}
+
+/* --- Language Switcher --- */
+.lang-switch-container {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    z-index: 1000;
+    display: flex;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 8px 18px;
+    border-radius: 50px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.lang-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: #A0AEC0;
+    font-weight: 700;
+    transition: all 0.3s;
+}
+
+.lang-btn.active,
+.lang-btn:hover {
+    color: var(--text-dark);
+}
+
+/* --- Step 1: Hero Section --- */
+.hero-yellow {
+    background-color: var(--bg-white);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    text-align: center;
+    /* 用户提供的背景图，使用高度透明的白色遮罩降低背景透明度，保证文字可读性 */
+    background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)),
+        url('bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2;
+}
+
+
+
+/* 元素 B: 姓名醒目大字 */
+.name {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+}
+
+/* 元素 C: 求学状态小字 */
+.education {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: rgba(26, 32, 44, 0.85);
+    /* Dark blue/black opacity */
+    margin-bottom: 35px;
+}
+
+/* 元素 D: 锚点导航按钮 */
+.nav-buttons {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.nav-btn {
+    background-color: var(--bg-white);
+    color: var(--text-dark);
+    font-size: 1.1rem;
+    font-weight: 900;
+    padding: 12px 30px;
+    border-radius: var(--border-radius);
+    border: 2px solid var(--primary-yellow);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.nav-btn:hover {
+    background-color: var(--primary-yellow);
+    color: var(--text-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3);
+}
+
+/* 向下滚动箭头 */
+.scroll-down {
+    position: absolute;
+    bottom: 40px;
+    font-size: 2rem;
+    color: var(--text-dark);
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-15px);
+    }
+
+    60% {
+        transform: translateY(-7px);
+    }
+}
+
+/* --- Step 2: 简历板块 (Scroll Down) --- */
+.resume-wrapper {
+    background-color: var(--bg-white);
+    padding: 100px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.resume-section {
+    margin-bottom: 100px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: 900;
+    margin-bottom: 60px;
+    color: var(--text-dark);
+}
+
+/* 板块 2: 时间轴工作经历 */
+.timeline {
+    max-width: 600px;
+    margin: 0 auto;
+    border-left: 3px solid #EDF2F7;
+    padding-left: 35px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -45px;
+    top: 5px;
+    width: 18px;
+    height: 18px;
+    background-color: var(--primary-yellow);
+    border-radius: 50%;
+    border: 4px solid var(--bg-white);
+}
+
+.time {
+    font-weight: 700;
+    color: #A0AEC0;
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.content {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--text-dark);
+}
+
+/* 强调的项目经验模块 */
+.role {
+    font-size: 1rem;
+    color: #cca600; /* slightly darker yellow for text readability */
+    font-weight: 700;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+.project-box {
+    border-left: 4px solid var(--primary-yellow);
+    background-color: rgba(255, 215, 0, 0.08); /* 极简明亮的微黄底色 */
+    padding: 20px 25px;
+    border-radius: 0 12px 12px 0;
+    margin-top: 15px;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.05); /* 柔和的发光 */
+    transition: var(--transition);
+}
+
+.project-box:hover {
+    background-color: rgba(255, 215, 0, 0.12);
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.1);
+}
+
+/* 水印背景点缀 */
+.map-bg-box {
+    position: relative;
+    overflow: hidden;
+}
+
+.map-bg-box .watermark {
+    position: absolute;
+    right: -25px;
+    bottom: -35px;
+    font-size: 14rem;
+    color: rgba(255, 215, 0, 0.08); /* faint yellow */
+    z-index: 0;
+    pointer-events: none;
+    transform: rotate(-15deg);
+}
+
+.map-bg-box .project-title,
+.map-bg-box .contributions {
+    position: relative;
+    z-index: 1; /* Elevate text over watermark */
+}
+
+.project-title {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.project-title i {
+    color: var(--primary-yellow);
+    font-size: 1.3rem;
+}
+
+.contributions {
+    list-style: none;
+    padding-left: 0;
+}
+
+.contributions li {
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: var(--text-light);
+    line-height: 1.6;
+    position: relative;
+    padding-left: 18px;
+}
+
+/* 自定义列表圆点 */
+.contributions li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 6px;
+    height: 6px;
+    background-color: var(--primary-yellow);
+    border-radius: 50%;
+}
+
+.contributions li:last-child {
+    margin-bottom: 0;
+}
+
+.contributions strong {
+    color: var(--text-dark);
+}
+
+/* 板块 3: 个人优点 */
+.strengths-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    text-align: center;
+}
+
+.strength-item {
+    position: relative;
+    padding: 40px 30px;
+    border-radius: 16px;
+    background: transparent;
+    z-index: 1;
+    overflow: hidden;
+    transition: all 0.5s ease;
+    border: 1px solid rgba(0,0,0,0.03);
+}
+
+.bg-number {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 10rem;
+    font-weight: 900;
+    color: rgba(255, 215, 0, 0.15); /* 明黄色半透明 */
+    z-index: -1;
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+    letter-spacing: -5px;
+}
+
+.strength-item h3 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    font-weight: 900;
+    color: var(--text-dark);
+}
+
+.strength-item p {
+    color: var(--text-light);
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.7;
+}
+
+/* 微光波动背景效果 */
+.strength-item::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 215, 0, 0.12) 0%, transparent 70%);
+    opacity: 0;
+    z-index: -2;
+    transition: all 0.5s ease;
+}
+
+.strength-item:hover::before {
+    opacity: 1;
+    animation: pulse-glow 2s infinite alternate;
+}
+
+.strength-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.05);
+    background-color: var(--bg-white);
+}
+
+@keyframes pulse-glow {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.1); opacity: 1; }
+}
+
+/* 板块 4: 联系方式 */
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.contact-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 36px;
+    background-color: var(--text-dark);
+    color: var(--bg-white);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-radius: var(--border-radius);
+    transition: all 0.3s ease;
+}
+
+.contact-btn:hover {
+    background-color: var(--primary-yellow);
+    color: var(--text-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .name {
+        font-size: 2.2rem;
+    }
+
+    .education {
+        font-size: 1rem;
+    }
+
+    .nav-buttons {
+        flex-direction: column;
+        width: 100%;
+        padding: 0 20px;
+    }
+
+    .nav-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .timeline {
+        padding-left: 20px;
+    }
+
+    .timeline-item::before {
+        left: -29px;
+    }
+
+    .contact-links {
+        flex-direction: column;
+        padding: 0 20px;
+    }
+
+    .lang-switch-container {
+        top: 20px;
+        right: 20px;
+        padding: 8px 15px;
+    }
+
+
+}
