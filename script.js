@@ -151,6 +151,16 @@ const translations = {
 const langBtns = document.querySelectorAll('.lang-btn');
 const translatableElements = document.querySelectorAll('[data-i18n]');
 
+// 初始化默认语言为日语
+const defaultLang = 'ja';
+const defaultLangData = translations[defaultLang];
+translatableElements.forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (defaultLangData[key]) {
+        el.textContent = defaultLangData[key];
+    }
+});
+
 langBtns.forEach(btn => {
     btn.addEventListener('click', () => {
         langBtns.forEach(b => b.classList.remove('active'));
